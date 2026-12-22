@@ -314,7 +314,7 @@ The health score weights performance at 40%, retention at 30% and promotion at 3
 
 ### Page 3: Compensation Analytics
 
-![Compensation Analytics](screen_shots/compensation_analytics.png)
+![Compensation Analytics](screen_shots/comensation_analytics.png)
 
 - **KPIs:** Total Payroll ₹16.53K crore, Average Salary 26.48 LPA, Highest Salary 50.00 LPA, Median Salary 26.49 LPA, 50K employees covered.
 - **Visuals:** salary distribution by band, average salary by department, job level and gender, city map, department × job-level compensation table and a salary vs experience scatter.
