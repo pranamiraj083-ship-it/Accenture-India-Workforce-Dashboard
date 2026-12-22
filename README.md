@@ -442,7 +442,5 @@ Aspiring Data Analyst | Power BI · DAX · Power Query
 
 - GitHub: [pranamiraj083-ship-it](https://github.com/pranamiraj083-ship-it)
 - Project repository: (https://github.com/pranamiraj083-ship-it/Accenture-India-Workforce-Dashboard/tree/main)
-- Large files (Google Drive): [add your Drive link]
-- LinkedIn: [add your LinkedIn link]
 
 *If you found this project useful, please give it a star.*
