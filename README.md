@@ -307,7 +307,7 @@ The health score weights performance at 40%, retention at 30% and promotion at 3
 
 ### Page 2: Attrition & Retention
 
-![Attrition & Retention](screenshots/02-attrition-retention.png)
+![Attrition & Retention](screen_shots/attriton_analysis.png)
 
 - **KPIs:** Total Attrition 8K, Attrition Rate 16.0%, Retention Rate 84.0%, Average Exit Tenure 10.2 years.
 - **Visuals:** attrition by department and job level, retention by job level, gender donut, city map, department detail table and a treemap of departments as a risk view.
