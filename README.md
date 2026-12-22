@@ -299,7 +299,7 @@ The health score weights performance at 40%, retention at 30% and promotion at 3
 
 ### Page 1: Workforce Overview
 
-![Workforce Overview](screenshots/01-workforce-overview.png)
+![Workforce Overview](screen_shots/workforce_overview.png)
 
 - **KPIs:** Total Employees 50K, Active Employees 48K, Attrition Rate 16.0%, Average Tenure 10.26 years, Gender Ratio 61% : 39%.
 - **Visuals:** hiring trend by month, employees by department, gender donut, department summary matrix, city map and key insight text.
