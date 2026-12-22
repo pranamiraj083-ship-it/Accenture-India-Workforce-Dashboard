@@ -9,6 +9,13 @@
 ![Power Query](https://img.shields.io/badge/Power_Query-11_tables-7500c0?style=flat-square)
 ![Employees](https://img.shields.io/badge/Employees-50%2C000-460073?style=flat-square)
 
+Page	README ma image path
+Workforce Overview	screen_shots/workforce_overview.png
+Attrition & Retention	screen_shots/attriton_analysis.png
+Compensation Analytics	screen_shots/loan_portfolio.png
+Performance & Promotion	screen_shots/porforamnce-promotion_analysis.png
+Executive Summary	screen_shots/executive_summary_dashboard.png
+
 </div>
 
 > **Disclaimer:** This is a learning and portfolio project. It is not affiliated with or endorsed by Accenture. The dataset appears to be synthetic, so the figures should not be read as Accenture's actual results.
