@@ -9,7 +9,6 @@
 ![Power Query](https://img.shields.io/badge/Power_Query-11_tables-7500c0?style=flat-square)
 ![Employees](https://img.shields.io/badge/Employees-50%2C000-460073?style=flat-square)
 
-
 </div>
 
 > **Disclaimer:** This is a learning and portfolio project. It is not affiliated with or endorsed by Accenture. The dataset appears to be synthetic, so the figures should not be read as Accenture's actual results.
@@ -315,7 +314,7 @@ The health score weights performance at 40%, retention at 30% and promotion at 3
 
 ### Page 3: Compensation Analytics
 
-![Compensation Analytics](screenshots/03-compensation-analytics.png)
+![Compensation Analytics](screen_shots/compensation_analytics.png)
 
 - **KPIs:** Total Payroll ₹16.53K crore, Average Salary 26.48 LPA, Highest Salary 50.00 LPA, Median Salary 26.49 LPA, 50K employees covered.
 - **Visuals:** salary distribution by band, average salary by department, job level and gender, city map, department × job-level compensation table and a salary vs experience scatter.
@@ -323,7 +322,7 @@ The health score weights performance at 40%, retention at 30% and promotion at 3
 
 ### Page 4: Performance & Promotion
 
-![Performance & Promotion](screenshots/04-performance-promotion.png)
+![Performance & Promotion](screen_shots/porforamnce-promotion_analysis.png)
 
 - **KPIs:** High Performers 23K, Training Completion 92.01%, Promotion Rate 24.52%, Average Performance Rating 3.6 / 5.
 - **Visuals:** rating distribution, promotions by department, training completion donut, high performers by department, talent scorecard table and a high-performer city map.
@@ -331,7 +330,7 @@ The health score weights performance at 40%, retention at 30% and promotion at 3
 
 ### Page 5: Executive Summary
 
-![Executive Summary](screenshots/05-executive-summary.png)
+![Executive Summary](screen_shots/executive_summary_dashboard.png)
 
 - **KPIs:** Total Employees 50K, High Performers 23K, Attrition Rate 16.0%, Promotion Rate 24.52%, Average Salary 26.48 LPA.
 - **Visuals:** hiring funnel (Applied to Retained), attrition vs salary scatter by department, department health scorecard, workforce cost treemap and an employee map.
@@ -377,17 +376,16 @@ I compared every headline KPI with the CSV files. Most match exactly, but I foun
 
 | # | Finding | Impact | Suggested fix |
 |---|---|---|---|
-| 1 | The **Compensation page header** reads "Loan Portfolio Analysis" with a loan subtitle, which looks left over from another project. | Confusing title | Rename to *Compensation Analytics* and update the subtitle |
-| 2 | **Active Employees = 48K**, but 8,000 employees have left. In `FactWorkforce`, only 1,994 employees have `IsActive = 0`, and 7,690 of the 8,000 leavers are still flagged active. | Active count looks too high | Use *Total Employees − Total Attrition* (about 42,000) |
-| 3 | **Retention by Job Level** shows a **(Blank)** point at 100%, which also triggers a misleading key insight. It happens because the blank category returns 0 attrition. The real range is 82.8% to 84.8%. | Chart and insight are misleading | Use the fixed measure below |
-| 4 | The **Year and Quarter slicers** only affect recruitment, because the date table connects to `FactRecruitment` only. | Slicers look broader than they are | Rename them or add dates to the attrition and performance data |
-| 5 | **Two salary definitions** are used: Base salary (26.48 LPA average, 50.00 max) and current salary (31.45 LPA average, 59.99 max). | Numbers differ between pages | Label each visual clearly |
-| 6 | `FactPerformance` has 3 records per employee and no date. *High Performers* and *Promotion Rate* count an employee once if flagged in any record. | No performance trend by year | Add a review year to the data |
-| 7 | The **Health Score** promotion part is capped at a 10% target, but promotion is 24.5%, so every department scores 100 on it. | Weaker differentiation | Use a higher target or a different cap |
-| 8 | In the data, **tenure exceeds total experience** for about 39% of employees, and salary has almost no link with experience (correlation 0.008). | Typical of synthetic data | Mention it as a data limitation |
-| 9 | **Workforce Cost by Department** uses base salary only, not total compensation. | Understates cost | Use `Total Compensation` |
-| 10 | The **Salary Band chart** is not in band order, even though a sort column exists. | Hard to read | Set *Sort by column* to `Salary Band Sort` |
-| 11 | Small label issues: `total_employees`, `minimum Salary lpa`, and lowercase chart titles. | Polish | Use consistent title case |
+| 1 | **Active Employees = 48K**, but 8,000 employees have left. In `FactWorkforce`, only 1,994 employees have `IsActive = 0`, and 7,690 of the 8,000 leavers are still flagged active. | Active count looks too high | Use *Total Employees − Total Attrition* (about 42,000) |
+| 2 | **Retention by Job Level** shows a **(Blank)** point at 100%, which also triggers a misleading key insight. It happens because the blank category returns 0 attrition. The real range is 82.8% to 84.8%. | Chart and insight are misleading | Use the fixed measure below |
+| 3 | The **Year and Quarter slicers** only affect recruitment, because the date table connects to `FactRecruitment` only. | Slicers look broader than they are | Rename them or add dates to the attrition and performance data |
+| 4 | **Two salary definitions** are used: Base salary (26.48 LPA average, 50.00 max) and current salary (31.45 LPA average, 59.99 max). | Numbers differ between pages | Label each visual clearly |
+| 5 | `FactPerformance` has 3 records per employee and no date. *High Performers* and *Promotion Rate* count an employee once if flagged in any record. | No performance trend by year | Add a review year to the data |
+| 6 | The **Health Score** promotion part is capped at a 10% target, but promotion is 24.5%, so every department scores 100 on it. | Weaker differentiation | Use a higher target or a different cap |
+| 7 | In the data, **tenure exceeds total experience** for about 39% of employees, and salary has almost no link with experience (correlation 0.008). | Typical of synthetic data | Mention it as a data limitation |
+| 8 | **Workforce Cost by Department** uses base salary only, not total compensation. | Understates cost | Use `Total Compensation` |
+| 9 | The **Salary Band chart** is not in band order, even though a sort column exists. | Hard to read | Set *Sort by column* to `Salary Band Sort` |
+| 10 | Small label issues: `total_employees`, `minimum Salary lpa`, and lowercase chart titles. | Polish | Use consistent title case |
 
 **Suggested DAX fixes** (I have not run these in Power BI, so please test them first):
 
@@ -419,12 +417,12 @@ Active Employees (Adjusted) =
 │   ├── DimJobLevel.csv    ├── FactPerformance.csv
 │   ├── DimLocation.csv    ├── FactTraining.csv
 │   └──                    └── FactRecruitment.csv
-└── screenshots/
-    ├── 01-workforce-overview.png
-    ├── 02-attrition-retention.png
-    ├── 03-compensation-analytics.png
-    ├── 04-performance-promotion.png
-    └── 05-executive-summary.png
+└── screen_shots/
+    ├── workforce_overview.png
+    ├── attriton_analysis.png
+    ├── compensation_analytics.png
+    ├── porforamnce-promotion_analysis.png
+    └── executive_summary_dashboard.png
 ```
 
 ## 15. Future improvements
@@ -442,6 +440,7 @@ Active Employees (Adjusted) =
 Aspiring Data Analyst | Power BI · DAX · Power Query
 
 - GitHub: [pranamiraj083-ship-it](https://github.com/pranamiraj083-ship-it)
-- Project repository: (https://github.com/pranamiraj083-ship-it/Accenture-India-Workforce-Dashboard/tree/main)
+- Project repository: [https://github.com/pranamiraj083-ship-it/Accenture-India-Workforce-Dashboard/tree/main]
+
 
 *If you found this project useful, please give it a star.*
